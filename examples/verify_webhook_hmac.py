@@ -44,6 +44,7 @@ def main() -> None:
                 "sha256_offer_hash": "0" * 64,
             }
         ],
+        "attribution": "Derived risk analytics incorporating modified ECMWF, NOAA, and experimental Google DeepMind WeatherNext data; not an official weather warning; never use for life-safety decisions",
     }
     raw = json.dumps(sample_payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
     v2_hex = hmac.new(secret.encode("utf-8"), f"{ts}.".encode("utf-8") + raw, hashlib.sha256).hexdigest()
