@@ -15,7 +15,11 @@ def rpc(method: str, params: dict | None = None, req_id: int = 1) -> dict:
     req = urllib.request.Request(
         MCP_URL,
         data=body,
-        headers={"Content-Type": "application/json", "Accept": "application/json"},
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "nodalcurve-examples/1.0",
+        },
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=30) as resp:
